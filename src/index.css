@@ -1,0 +1,44 @@
+/* Réglages globaux : base typographique et occupation totale de la fenêtre */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Famille monospace dédiée aux éléments de code éventuels */
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* Rappel : toute la mise en forme spécifique est gérée dans App.css */
+
+/* ----- Background professionnel et améliorations UI globales ----- */
+*, *::before, *::after {
+  /* Box sizing unifié pour des calculs de largeur cohérents */
+  box-sizing: border-box;
+}
+
+body {
+  /* Dégradé global : crée l'ambiance visuelle principale */
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  color: #f8f9fa;
+}
+
+main {
+  /* Minimum de hauteur pour maintenir le pied de page en bas de l'écran */
+  min-height: calc(100vh - 140px);
+}
+
+a {
+  /* Les liens héritent de la couleur afin de ne pas casser la palette */
+  color: inherit;
+}
+
+a:hover,
+a:focus {
+  /* Accent de couleur lors du survol ou du focus clavier */
+  color: #90e0ef;
+}

@@ -1,0 +1,236 @@
+:root {
+/* Palette principale et variables utilitaires pour garder une cohérence graphique */
+  --brand-primary: #00b4d8;
+  --brand-secondary: #90e0ef;
+  --brand-dark: #0f2027;
+  --brand-dark-alt: #203a43;
+  --text-light: #f8f9fa;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --card-bg: rgba(15, 32, 39, 0.55);
+  --border-soft: rgba(255, 255, 255, 0.15);
+}
+
+.App {
+/* Conteneur racine : garantit le contraste sur le dégradé global */
+  min-height: 100%;
+  color: var(--text-light);
+  text-rendering: optimizeLegibility;
+}
+
+.app-navbar {
+/* Barre de navigation collante avec effet glassmorphism léger */
+  background: linear-gradient(90deg, rgba(15, 32, 39, 0.92), rgba(32, 58, 67, 0.92));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-navbar .navbar-brand {
+/* Hero : zone d'accroche immersive avec éclairages radiaux */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-navbar .nav-link {
+  color: var(--text-muted);
+  /* Dégradés décoratifs ajoutés via un pseudo-élément pour plus de profondeur */
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+  color: var(--text-light);
+}
+/* Zone textuelle du hero : limitée en largeur pour conserver la lisibilité */
+
+.hero {
+  position: relative;
+  padding: 5rem 0 4rem;
+  color: var(--text-light);
+  overflow: hidden;
+}
+/* Actions primaires : boutons côte à côte avec wrap automatique sur mobile */
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(144, 224, 239, 0.18), transparent 55%),
+/* Section principale contenant la grille des joueurs */
+    radial-gradient(circle at bottom left, rgba(0, 180, 216, 0.22), transparent 60%);
+  pointer-events: none;
+}
+
+/* Encapsule la liste des joueurs dans une carte semi-transparente */
+.hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+/* Cartes joueurs : design carte glassmorphism avec animation subtile */
+}
+
+.hero-kicker {
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--brand-secondary);
+  font-weight: 600;
+}
+  /* Centre les cartes à l'intérieur de chaque colonne pour un spacing régulier */
+
+.hero h1 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 700;
+/* Contenu de la carte : vertical, espacé et lisible */
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hero p {
+  font-size: 1.05rem;
+/* Pied de page : rappel graphique du header avec une touche éditoriale */
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  /* Bloc central : texte informatif et appel à interaction */
+  gap: 1rem;
+}
+
+.hero .btn-primary {
+  background: linear-gradient(135deg, var(--brand-primary), #0096c7);
+  border: none;
+/* Légende finale : droits et nature du projet */
+  box-shadow: 0 10px 30px rgba(0, 150, 199, 0.28);
+}
+
+.hero .btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+/* Ajustements responsive pour conserver le rythme vertical sur mobile */
+  color: var(--text-light);
+}
+
+.app-main {
+  padding: 3rem 0 4rem;
+}
+
+.players-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--text-light);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.players-section h2 {
+  color: var(--text-light);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  font-weight: 700;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  max-width: 540px;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.player-card {
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-light);
+}
+
+.player-column {
+  justify-content: center;
+}
+
+.player-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 45px rgba(0, 0, 0, 0.25);
+}
+
+.player-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.player-card__stats {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.player-card__stats span {
+  color: var(--text-muted);
+}
+
+.player-card .btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--text-light);
+}
+
+.app-footer {
+  background: linear-gradient(135deg, rgba(15, 32, 39, 0.9), rgba(32, 58, 67, 0.9));
+  padding: 3rem 0 2rem;
+  color: var(--text-light);
+  border-top: 1px solid var(--border-soft);
+}
+
+.app-footer__content {
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.app-footer__content h5 {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-footer__content p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.app-footer__meta {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .players-section {
+    padding: 1.5rem;
+  }
+
+  .app-main {
+    padding: 2.5rem 0;
+  }
+}
